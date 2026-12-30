@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mythveil Library — English Fantasy Books</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .font-literary {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      letter-spacing: -0.012em;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .cover-scrim {
+      background: linear-gradient(180deg, rgba(16,12,8,0.25) 0%, rgba(16,12,8,0.02) 40%, rgba(14,10,7,0.88) 100%);
+    }
+    .cloth-pattern {
+      background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 4px);
+    }
+    .drop-cap p:first-of-type::first-letter {
+      float: left;
+      font-size: 3.1em;
+      line-height: 0.82;
+      padding: 4px 10px 0 0;
+      font-weight: 700;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
+    .modal-enter { animation: fadeUp 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-w-0">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-full border border-[var(--border)] bg-[var(--card)] flex items-center justify-center text-[var(--primary)]">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3L14.8 9.2L21 12L14.8 14.8L12 21L9.2 14.8L3 12L9.2 9.2L12 3Z"/>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-literary font-bold text-lg leading-tight">Mythveil</div>
+          <div class="text-xs text-[var(--muted-foreground)] leading-none hidden sm:block">English Fantasy Library</div>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-[var(--muted-foreground)]">
+        <a href="#catalog" class="hover:text-[var(--foreground)] transition">Browse Library</a>
+        <a href="#finder" class="hover:text-[var(--foreground)] transition">Realm Finder</a>
+        <button type="button" id="navReadBtn" class="hover:text-[var(--foreground)] transition cursor-pointer">Read Chapter I</button>
+      </nav>
+
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="relative hidden sm:block w-44 md:w-56">
+          <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search books, authors..." class="w-full pl-9 pr-3 py-1.5 text-sm rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+        <button type="button" id="openShelfBtn" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-sm font-medium hover:border-[var(--primary)] transition shrink-0 cursor-pointer">
+          <span>My Shelf</span>
+          <span id="shelfCount" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+    <!-- Hero Spotlight -->
+    <section class="py-8 sm:py-12 border-b border-[var(--border)] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-7 space-y-5 min-w-0">
+        <div class="flex items-center gap-2.5 text-xs font-bold uppercase tracking-widest text-[var(--primary)]">
+          <span class="w-7 h-px bg-[var(--primary)] inline-block"></span>
+          Curated English Fantasy Sanctuary
+        </div>
+        <h1 class="font-literary text-3xl sm:text-5xl font-bold leading-tight">
+          Where Ancient Realms Meet Timeless Pages
+        </h1>
+        <p class="text-base text-[var(--muted-foreground)] leading-relaxed max-w-2xl">
+          Discover acclaimed English fantasy novels — from sunlit hillside adventures and island wizardry to sprawling dragon empires and candlelit bookshops. Filter by subgenre or English reading level, find your next realm, and save your personal shelf.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#catalog" class="px-5 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-sm hover:opacity-90 transition">Explore the Library</a>
+          <button type="button" id="heroReadBtn" class="px-5 py-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] font-semibold text-sm hover:border-[var(--primary)] transition cursor-pointer">Read Original Chapter I</button>
+        </div>
+        <div class="grid grid-cols-3 gap-4 pt-5 border-t border-[var(--border)] max-w-md">
+          <div>
+            <div class="font-literary text-2xl font-bold">12</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Curated Titles</div>
+          </div>
+          <div>
+            <div class="font-literary text-2xl font-bold">5</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Subgenres</div>
+          </div>
+          <div>
+            <div class="font-literary text-2xl font-bold">3</div>
+            <div class="text-xs text-[var(--muted-foreground)]">English Levels</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div id="heroSpotlight" role="button" tabindex="0" class="group relative w-full max-w-[290px] rounded-xl overflow-hidden border border-[var(--border)] shadow-xl cursor-pointer transition-transform duration-300 hover:-translate-y-1">
+          <img src="assets/hero.jpg" alt="Ancient glowing silver castle perched atop misty coastal sea cliffs" class="w-full aspect-[2/3] object-cover transition-transform duration-500 group-hover:scale-105" />
+          <div class="cover-scrim absolute inset-0 flex flex-col justify-end p-5 text-[#f8f1e5]">
+            <div class="text-xs uppercase tracking-widest text-[#f3ca7d] font-semibold mb-1">Original Preview · Free</div>
+            <div class="font-literary text-2xl font-bold leading-snug mb-1">The Silver Citadel of Tides</div>
+            <div class="text-xs text-[#f8f1e5]/85">Mythveil Press Anthology · Chapter I</div>
+          </div>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-3">Click edition to preview or begin reading</div>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section id="catalog" class="py-10 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 class="font-literary text-2xl sm:text-3xl font-bold">The Grand Shelf</h2>
+          <p class="text-sm text-[var(--muted-foreground)] mt-1">Painted oil editions &amp; collector clothbound volumes across English fantasy.</p>
+        </div>
+        <div id="resultsCount" class="text-sm text-[var(--muted-foreground)]">Showing 12 books</div>
+      </div>
+
+      <!-- Mobile search -->
+      <div class="sm:hidden">
+        <input id="searchInputMobile" type="search" placeholder="Search title, author, trope..." class="w-full px-4 py-2 text-sm rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
+        <div id="genrePills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-genre="All" class="genre-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition">All Realms</button>
+          <button type="button" data-genre="High Fantasy" class="genre-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">High Fantasy</button>
+          <button type="button" data-genre="Epic Series" class="genre-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">Epic Series</button>
+          <button type="button" data-genre="Myth & Folklore" class="genre-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">Myth &amp; Folklore</button>
+          <button type="button" data-genre="Cozy Fantasy" class="genre-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">Cozy Fantasy</button>
+          <button type="button" data-genre="Dark Fantasy" class="genre-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">Dark Fantasy</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)] shrink-0">
+          <label class="flex items-center gap-1.5">
+            Level
+            <select id="levelFilter" class="px-2.5 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-xs cursor-pointer">
+              <option value="All">All Levels</option>
+              <option value="Accessible">Accessible</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </label>
+          <label class="flex items-center gap-1.5">
+            Sort
+            <select id="sortSelect" class="px-2.5 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-xs cursor-pointer">
+              <option value="featured">Featured</option>
+              <option value="rating">Highest Rated</option>
+              <option value="pages-asc">Shortest First</option>
+              <option value="year-desc">Newest First</option>
+              <option value="year-asc">Classics First</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div id="bookGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- Realm Finder -->
+    <section id="finder" class="py-10 border-t border-[var(--border)]">
+      <div class="mb-6">
+        <h2 class="font-literary text-2xl sm:text-3xl font-bold">The Realm Finder</h2>
+        <p class="text-sm text-[var(--muted-foreground)] mt-1">Match your mood, English comfort level, and favorite trope to find your next read.</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-5">
+          <div>
+            <div class="font-literary font-bold text-base mb-2.5">1. What atmosphere calls to you tonight?</div>
+            <div class="flex flex-wrap gap-2" data-quiz="mood">
+              <button type="button" data-value="Any" class="quiz-btn px-3 py-1.5 rounded-md text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Any Mood</button>
+              <button type="button" data-value="Wonder" class="quiz-btn px-3 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">Wondrous</button>
+              <button type="button" data-value="Cozy" class="quiz-btn px-3 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">Cozy &amp; Warm</button>
+              <button type="button" data-value="Epic" class="quiz-btn px-3 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">Grand &amp; Epic</button>
+              <button type="button" data-value="Mystery" class="quiz-btn px-3 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">Dark &amp; Mysterious</button>
+            </div>
+          </div>
+          <div>
+            <div class="font-literary font-bold text-base mb-2.5">2. Preferred English reading style?</div>
+            <div class="flex flex-wrap gap-2" data-quiz="level">
+              <button type="button" data-value="Any" class="quiz-btn px-3 py-1.5 rounded-md text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Any Level</button>
+              <button type="button" data-value="Accessible" class="quiz-btn px-3 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">Accessible &amp; Flowing</button>
+              <button type="button" data-value="Intermediate" class="quiz-btn px-3 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">Rich Modern Prose</button>
+              <button type="button" data-value="Advanced" class="quiz-btn px-3 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">Classic &amp; Ornate</button>
+            </div>
+          </div>
+          <div>
+            <div class="font-literary font-bold text-base mb-2.5">3. What draws you deepest into a world?</div>
+            <div class="flex flex-wrap gap-2" data-quiz="focus">
+              <button type="button" data-value="Any" class="quiz-btn px-3 py-1.5 rounded-md text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Surprise Me</button>
+              <button type="button" data-value="Magic" class="quiz-btn px-3 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">Magic &amp; Lore</button>
+              <button type="button" data-value="Journey" class="quiz-btn px-3 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">Quests &amp; Found Family</button>
+              <button type="button" data-value="Myth" class="quiz-btn px-3 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">Myth &amp; Atmosphere</button>
+              <button type="button" data-value="Dragons" class="quiz-btn px-3 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">Dragons &amp; Kingdoms</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5">
+          <div class="text-xs font-bold uppercase tracking-widest text-[var(--primary)] mb-3">Recommended For You</div>
+          <div id="recommendations" class="divide-y divide-[var(--border)]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reading Room CTA -->
+    <section class="pt-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="max-w-xl space-y-2">
+          <div class="text-xs font-bold uppercase tracking-widest text-[var(--primary)]">Featured Reading Room</div>
+          <h2 class="font-literary text-2xl font-bold">Read &ldquo;The Silver Citadel of Tides&rdquo; — Chapter I</h2>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+            Step aboard the lantern-ship <em>Albatross</em> as apprentice cartographer Mara sails toward a silver fortress above singing sea cliffs. Includes font size and serif/sans reading controls.
+          </p>
+        </div>
+        <button type="button" id="ctaReadBtn" class="px-5 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-sm hover:opacity-90 transition shrink-0 cursor-pointer">Open Reading View</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[var(--border)] py-6 text-xs text-[var(--muted-foreground)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap justify-between gap-2">
+      <span><strong class="font-literary text-[var(--foreground)]">Mythveil Library</strong> — Curated English fantasy discovery &amp; reading shelf.</span>
+      <span>Shelf status &amp; personal notes save locally in your browser.</span>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div id="backdrop" class="hidden fixed inset-0 bg-black/65 backdrop-blur-sm z-40"></div>
+
+  <!-- Book Detail Modal -->
+  <div id="bookModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
+    <div class="modal-enter relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl">
+      <button type="button" id="closeModalBtn" class="sticky top-3 float-right mr-3 mt-3 z-10 w-8 h-8 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-lg cursor-pointer hover:border-[var(--primary)]" aria-label="Close">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Reader Modal -->
+  <div id="readerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
+    <div class="modal-enter w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl">
+      <div class="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-[var(--background)] border-b border-[var(--border)]">
+        <div>
+          <div class="font-literary font-bold text-sm">The Silver Citadel of Tides</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Chapter I · ~4 min read</div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="fontSmallerBtn" class="px-2.5 py-1 text-xs rounded-md bg-[var(--card)] border border-[var(--border)] cursor-pointer">A-</button>
+          <button type="button" id="fontLargerBtn" class="px-2.5 py-1 text-xs rounded-md bg-[var(--card)] border border-[var(--border)] cursor-pointer">A+</button>
+          <button type="button" id="fontToggleBtn" class="px-2.5 py-1 text-xs rounded-md bg-[var(--card)] border border-[var(--border)] cursor-pointer">Serif</button>
+          <button type="button" id="closeReaderBtn" class="px-2.5 py-1 text-sm rounded-md bg-[var(--card)] border border-[var(--border)] cursor-pointer" aria-label="Close">&times;</button>
+        </div>
+      </div>
+      <article id="readerBody" class="drop-cap font-literary px-6 sm:px-10 py-8 space-y-5 leading-loose text-base">
+        <div class="text-center text-xs uppercase tracking-widest text-[var(--primary)] font-sans">Chapter I · The Sea That Remembered Names</div>
+        <h2 class="text-center text-2xl sm:text-3xl font-bold pb-2">The Silver Citadel of Tides</h2>
+        <p>The lantern at the bow of the <em>Albatross</em> burned with crushed amber and salt-wax, the only flame that would not drown when the white fog rolled down from the northern cliffs. Mara braced her boots against the damp timber deck and held her brass spyglass toward the horizon where no chart agreed a fortress should stand.</p>
+        <p>Three times in her apprenticeship she had copied the coastal map of Oakhaven, and three times her master had painted over the empty bay with ink dark as iron. &ldquo;Some towers do not wish to be measured,&rdquo; Master Aldous had told her, his fingers stained with indigo. &ldquo;They rise only when the tide brings back what the world forgot.&rdquo;</p>
+        <p>Now, through the parting curtain of spray, the sea cliffs shone like hammered pewter. A silver citadel clung to the stone tooth above the breakers, its slender spires catching the last copper ribbon of dusk. From its highest arch, a bell tolled once — not with the dull clang of bronze, but with the clear, impossible resonance of a glass cup struck under water.</p>
+        <p>Captain Rowan stepped beside her, squinting beneath the brim of his tarred cloak. &ldquo;The rudder pulls toward the strait,&rdquo; he murmured. &ldquo;Not the current. The keel itself.&rdquo;</p>
+        <p>Mara lowered the spyglass and unrolled her satchel of vellum. At the center of her compass rose, the iron needle was no longer pointing north. Slowly, deliberately, it drifted westward until its slender tip rested straight upon the shining windows of the gatehouse — where a second lantern had just flared to life, answering their own.</p>
+        <p>She dipped her traveling quill into the salt-proof inkwell and wrote a single line across the blank margin of her chart: <em>The citadel is awake. Begin the ascent at slack water.</em></p>
+      </article>
+    </div>
+  </div>
+
+  <!-- Reading Shelf Drawer -->
+  <aside id="shelfDrawer" class="hidden fixed top-0 right-0 bottom-0 z-50 w-full max-w-sm bg-[var(--card)] border-l border-[var(--border)] shadow-2xl flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
+      <div>
+        <h3 class="font-literary font-bold text-xl">My Reading Shelf</h3>
+        <div class="text-xs text-[var(--muted-foreground)]">Saved locally in your browser</div>
+      </div>
+      <button type="button" id="closeShelfBtn" class="w-8 h-8 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-lg cursor-pointer">&times;</button>
+    </div>
+    <div class="grid grid-cols-3 gap-2 px-5 py-3 bg-[var(--background)] border-b border-[var(--border)] text-center">
+      <div><div id="statSaved" class="font-literary text-lg font-bold">0</div><div class="text-xs text-[var(--muted-foreground)]">Saved</div></div>
+      <div><div id="statReading" class="font-literary text-lg font-bold">0</div><div class="text-xs text-[var(--muted-foreground)]">Reading</div></div>
+      <div><div id="statPages" class="font-literary text-lg font-bold">0</div><div class="text-xs text-[var(--muted-foreground)]">Pages</div></div>
+    </div>
+    <div id="shelfBody" class="flex-1 overflow-y-auto px-5 py-3 divide-y divide-[var(--border)]"></div>
+    <div class="p-4 border-t border-[var(--border)] flex gap-2">
+      <button type="button" id="exportShelfBtn" class="flex-1 px-4 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-sm font-semibold hover:border-[var(--primary)] cursor-pointer">Export Markdown</button>
+      <button type="button" id="clearShelfBtn" class="px-4 py-2 rounded-lg text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Clear</button>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[var(--foreground)] text-[var(--background)] text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    const SVG_EMBLEMS = {
+      ring: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" width="84" height="84"><circle cx="50" cy="50" r="30" stroke-width="3.2"/><circle cx="50" cy="50" r="24" stroke-dasharray="2 3"/><path d="M20 68 C26 48, 36 30, 50 18 C64 30, 74 48, 80 68" opacity="0.5"/><path d="M50 10 L53 18 L50 22 L47 18 Z" fill="currentColor" stroke="none"/><path d="M35 82 Q50 74 65 82" stroke-width="1.5"/></svg>`,
+      lute: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" width="84" height="84"><path d="M50 18 L50 72"/><ellipse cx="50" cy="60" rx="18" ry="22"/><circle cx="50" cy="56" r="6"/><line x1="46" y1="22" x2="46" y2="66" opacity="0.65"/><line x1="54" y1="22" x2="54" y2="66" opacity="0.65"/><rect x="44" y="14" width="12" height="10" rx="2"/></svg>`,
+      arch: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" width="84" height="84"><path d="M22 82 V42 A28 28 0 0 1 78 42 V82"/><path d="M32 82 V44 A18 18 0 0 1 68 44 V82" opacity="0.7"/><path d="M14 82 H86"/><path d="M24 72 Q36 66 50 72 T76 72" opacity="0.8"/><circle cx="50" cy="36" r="4" fill="currentColor" stroke="none"/></svg>`,
+      frost: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" width="84" height="84"><line x1="50" y1="12" x2="50" y2="88"/><line x1="16" y1="50" x2="84" y2="50"/><line x1="26" y1="26" x2="74" y2="74"/><line x1="74" y1="26" x2="26" y2="74"/><path d="M50 12 L44 22 M50 12 L56 22 M50 88 L44 78 M50 88 L56 78"/><circle cx="50" cy="50" r="8" fill="currentColor" stroke="none" opacity="0.35"/></svg>`,
+      crown: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" width="84" height="84"><path d="M20 68 L26 36 L40 50 L50 28 L60 50 L74 36 L80 68 Z"/><rect x="20" y="68" width="60" height="8" rx="2"/><circle cx="50" cy="24" r="3.5" fill="currentColor" stroke="none"/></svg>`,
+      moon: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" width="84" height="84"><path d="M58 20 A28 28 0 1 0 78 66 A22 22 0 1 1 58 20 Z" fill="currentColor" opacity="0.9" stroke="none"/><ellipse cx="50" cy="78" rx="30" ry="6" opacity="0.75"/><path d="M74 26 L76 31 L81 33 L76 35 L74 40 L72 35 L67 33 L72 31 Z" fill="currentColor" stroke="none"/></svg>`
+    };
+
+    const BOOKS = [
+      { id:'silver-citadel', title:'The Silver Citadel of Tides', author:'Mythveil Press Anthology', year:2026, pages:148, rating:4.9, genre:'Myth & Folklore', level:'Accessible', series:'Original Preview · Ch. I', mood:'Wonder', focus:'Myth', coverType:'image', coverSrc:'assets/hero.jpg', hasReader:true, tropes:['Sea Voyages','Lost Maps','Ancient Towers'], synopsis:'When apprentice cartographer Mara discovers a silver citadel rising out of uncharted fog, her compass stops pointing north and begins answering the call of the tide.', world:'A misty coastal archipelago where lighthouses burn amber salt-wax and submerged bells preserve the memories of vanished mariners.', guide:'Written in crisp, lyrical modern English ideal for intermediate or confident beginner readers. Open Chapter I right inside this sanctuary.' },
+      { id:'hobbit', title:'The Hobbit', author:'J.R.R. Tolkien', year:1937, pages:310, rating:4.9, genre:'High Fantasy', level:'Accessible', series:'Middle-earth Prequel', mood:'Wonder', focus:'Journey', coverType:'image', coverSrc:'assets/hobbit.jpg', tropes:['Unexpected Hero','Dragons','Riddles'], synopsis:'Bilbo Baggins, a comfort-loving hobbit of the Shire, is swept away by a wizard and thirteen dwarves on a perilous quest to reclaim their mountain treasure from Smaug.', world:'Middle-earth — spanning peaceful green hills, misty goblin caverns, ancient spider-haunted forests, and the fiery halls of Erebor.', guide:'One of the finest starting points for English fantasy. Warm storybook voice, humorous narration, and clear chapter arcs.' },
+      { id:'earthsea', title:'A Wizard of Earthsea', author:'Ursula K. Le Guin', year:1968, pages:205, rating:4.8, genre:'High Fantasy', level:'Intermediate', series:'Earthsea Cycle #1', mood:'Wonder', focus:'Magic', coverType:'image', coverSrc:'assets/earthsea.jpg', tropes:['Magic School','True Names','Archipelago'], synopsis:'Young Ged displays an extraordinary gift for wizardry, but in a moment of pride unleashes a shadow into the world — forcing him to sail across hundreds of islands.', world:'An oceanic realm where magic relies on balance and knowing the Old Speech — the true name of every wind, wave, stone, and soul.', guide:'Short, poetic, and profoundly memorable. Le Guin writes with economical elegance — clear yet richly metaphorical.' },
+      { id:'mistborn', title:'Mistborn: The Final Empire', author:'Brandon Sanderson', year:2006, pages:541, rating:4.8, genre:'Epic Series', level:'Intermediate', series:'Mistborn Era 1 #1', mood:'Epic', focus:'Magic', coverType:'image', coverSrc:'assets/mistborn.jpg', tropes:['Found Family','Heist Crew','Hard Magic'], synopsis:'Under an ash-choked sky ruled by an immortal tyrant, a street thief discovers rare Allomantic power and joins a crew plotting the ultimate empire heist.', world:'Scadrial — a Gothic world of falling soot, swirling mists, and Allomancers who burn ingested metals to defy gravity.', guide:'Fast-paced and exceptionally accessible modern prose. Sanderson explains every rule of magic clearly, making this long novel fly by.' },
+      { id:'priory', title:'The Priory of the Orange Tree', author:'Samantha Shannon', year:2019, pages:848, rating:4.6, genre:'Epic Series', level:'Intermediate', series:'Roots of Chaos (Standalone)', mood:'Epic', focus:'Dragons', coverType:'image', coverSrc:'assets/priory.jpg', tropes:['Dragons','Court Intrigue','Mythic Clash'], synopsis:'Divided realms face the awakening of fire-breathing wyrms. Queens, dragon riders, and hidden mages must untangle centuries of legend to survive.', world:'Contrasts western sunlit kingdoms against eastern sanctuaries that revere noble dragons coiled around ancient orange groves.', guide:'Sweeping epic worldbuilding packed into a single self-contained volume — no ten-book commitment required.' },
+      { id:'legends-lattes', title:'Legends & Lattes', author:'Travis Baldree', year:2022, pages:304, rating:4.7, genre:'Cozy Fantasy', level:'Accessible', series:'Legends & Lattes #1', mood:'Cozy', focus:'Journey', coverType:'image', coverSrc:'assets/cozy.jpg', tropes:['Low Stakes','Bookshop Café','Found Family'], synopsis:'After decades of adventuring, Viv the orc barbarian hangs up her greatsword to open the very first coffee shop in a city that has never heard of espresso.', world:'A charming timber-framed fantasy town brimming with warm pastries, inventive carpenters, and gentle neighborhood magic.', guide:'Warm, conversational contemporary English. Effortlessly enjoyable for relaxing evening reading.' },
+      { id:'fellowship', title:'The Fellowship of the Ring', author:'J.R.R. Tolkien', year:1954, pages:423, rating:4.9, genre:'Epic Series', level:'Advanced', series:'Lord of the Rings #1', mood:'Epic', focus:'Journey', coverType:'cloth', clothBg:'linear-gradient(155deg,#213d2e 0%,#13251b 100%)', emblem:'ring', editionLabel:'Clothbound Classic', tropes:['Epic Quest','Brotherhood','Ancient Lore'], synopsis:'Inheriting a mysterious golden ring, Frodo leaves the Shire with eight companions to cross treacherous mountains and shadowed lands.', world:'Deeply layered mythic history with elven songs, towering stone realms, ancient languages, and timeless friendship.', guide:'Elevated, majestic English with rich descriptive passages. Best savored after warming up with The Hobbit.' },
+      { id:'name-of-wind', title:'The Name of the Wind', author:'Patrick Rothfuss', year:2007, pages:662, rating:4.8, genre:'High Fantasy', level:'Intermediate', series:'Kingkiller Chronicle #1', mood:'Wonder', focus:'Magic', coverType:'cloth', clothBg:'linear-gradient(155deg,#5a2224 0%,#311012 100%)', emblem:'lute', editionLabel:'Collector Edition', tropes:['Story in Story','Music & Lore','University'], synopsis:'From a quiet innkeeper’s hearth, legendary arcanist Kvothe recounts his true life: surviving as a musician, entering a vast magical university, and chasing myths.', world:'Temerant — blending physics-like Sympathy magic with mysterious Naming, vibrant taverns, and towering archive libraries.', guide:'Celebrated for musical, hypnotic prose that reads beautifully aloud.' },
+      { id:'piranesi', title:'Piranesi', author:'Susanna Clarke', year:2020, pages:272, rating:4.7, genre:'Myth & Folklore', level:'Intermediate', series:'Standalone Novel', mood:'Mystery', focus:'Myth', coverType:'cloth', clothBg:'linear-gradient(155deg,#27484f 0%,#16292e 100%)', emblem:'arch', editionLabel:'Folio Edition', tropes:['Infinite Halls','Mystery','Journals'], synopsis:'Inside an endless labyrinth of marble halls where ocean tides rise through colossal statues, a journal-keeper discovers clues of another person hiding in the House.', world:'A serene, haunting architectural wonder inhabited only by seabirds, crashing tides, and thousands of stone figures.', guide:'Told as crisp, wonder-filled diary entries — easy to follow while weaving an unforgettable mystery.' },
+      { id:'bear-nightingale', title:'The Bear and the Nightingale', author:'Katherine Arden', year:2017, pages:323, rating:4.6, genre:'Myth & Folklore', level:'Intermediate', series:'Winternight Trilogy #1', mood:'Mystery', focus:'Myth', coverType:'cloth', clothBg:'linear-gradient(155deg,#213049 0%,#111a29 100%)', emblem:'frost', editionLabel:'Winter Anthology', tropes:['Folklore','Frost Spirits','Wilderness'], synopsis:'At the edge of the snowy forest, fearless young Vasilisa honors the old household spirits by lanternlight — until winter magic faces erasure.', world:'Enchanting medieval winter steeped in birch woods, hearth legends, crackling frost, and fierce old-world spirits.', guide:'Lush, atmospheric fairy-tale English with crisp pacing and vivid seasonal imagery.' },
+      { id:'goblin-emperor', title:'The Goblin Emperor', author:'Katherine Addison', year:2014, pages:448, rating:4.6, genre:'Cozy Fantasy', level:'Advanced', series:'Chronicles of Osreth #1', mood:'Cozy', focus:'Dragons', coverType:'cloth', clothBg:'linear-gradient(155deg,#5e3e22 0%,#342111 100%)', emblem:'crown', editionLabel:'Imperial Press', tropes:['Kind Ruler','Court Intrigue','Slow Burn'], synopsis:'The neglected youngest half-goblin son of the Elven Emperor unexpectedly inherits the throne overnight, armed only with empathy and courage.', world:'A formal clockwork-and-airship imperial court filled with intricate etiquette, ceremonial titles, and quiet loyalty.', guide:'Features formal royal pronouns and invented titles — rewarding for advanced readers who love court drama.' },
+      { id:'ocean-lane', title:'The Ocean at the End of the Lane', author:'Neil Gaiman', year:2013, pages:181, rating:4.6, genre:'Dark Fantasy', level:'Accessible', series:'Standalone Novel', mood:'Mystery', focus:'Myth', coverType:'cloth', clothBg:'linear-gradient(155deg,#1d2b36 0%,#0f171d 100%)', emblem:'moon', editionLabel:'Moonlight Edition', tropes:['Childhood Memory','Eldritch Pond','Fairy Tale'], synopsis:'Returning home to Sussex, a man recalls a forgotten summer when three mysterious women guarded a duckpond that was an ocean of ancient memory.', world:'Everyday English countryside seamlessly folded against eerie, ancient realms beyond the garden fence.', guide:'Brief, deeply moving, and written in crystal-clear evocative English — easy to finish over a weekend.' }
+    ];
+
+    const state = {
+      genre:'All', level:'All', sort:'featured', search:'',
+      quiz:{ mood:'Any', level:'Any', focus:'Any' },
+      shelf: JSON.parse(localStorage.getItem('mythveil_art_shelf') || '{}'),
+      notes: JSON.parse(localStorage.getItem('mythveil_art_notes') || '{}'),
+      modalTab:'overview', readerSize:17, readerSans:false
+    };
+    const $ = (id) => document.getElementById(id);
+
+    function toast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    function saveShelf() {
+      localStorage.setItem('mythveil_art_shelf', JSON.stringify(state.shelf));
+      $('shelfCount').textContent = Object.keys(state.shelf).length;
+      renderShelf();
+    }
+
+    function renderCover(book, overlay = true) {
+      if (book.coverType === 'image') {
+        return `<img src="${book.coverSrc}" alt="${book.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />` +
+          (overlay ? `<div class="cover-scrim absolute inset-0 flex flex-col justify-end p-4 text-[#f8f1e5]">
+            <div class="font-literary text-lg font-bold leading-snug">${book.title}</div>
+            <div class="text-xs text-[#f8f1e5]/85 mt-0.5">${book.author}</div>
+          </div>` : '');
+      }
+      return `<div class="cloth-pattern w-full h-full flex flex-col items-center justify-between p-5 text-center text-[#f3e4c3] relative" style="background:${book.clothBg};">
+        <div class="absolute inset-2.5 border border-[#ebc680]/40 rounded pointer-events-none"></div>
+        <div class="text-xs uppercase tracking-widest text-[#ebc680]/85 mt-6">${book.editionLabel}</div>
+        <div class="text-[#e9c47b]">${SVG_EMBLEMS[book.emblem] || SVG_EMBLEMS.ring}</div>
+        <div class="pb-2">
+          <div class="font-literary text-lg font-bold leading-snug text-[#faf0da]">${book.title}</div>
+          <div class="text-xs uppercase tracking-wider text-[#ebc680]/80 mt-1">${book.author}</div>
+        </div>
+      </div>`;
+    }
+
+    function filteredBooks() {
+      const q = state.search.trim().toLowerCase();
+      let list = BOOKS.filter(b => {
+        if (state.genre !== 'All' && b.genre !== state.genre) return false;
+        if (state.level !== 'All' && b.level !== state.level) return false;
+        if (q && !`${b.title} ${b.author} ${b.genre} ${b.tropes.join(' ')} ${b.synopsis}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (state.sort === 'rating') list.sort((a,b) => b.rating - a.rating);
+      if (state.sort === 'pages-asc') list.sort((a,b) => a.pages - b.pages);
+      if (state.sort === 'year-desc') list.sort((a,b) => b.year - a.year);
+      if (state.sort === 'year-asc') list.sort((a,b) => a.year - b.year);
+      return list;
+    }
+
+    function renderCatalog() {
+      const list = filteredBooks();
+      $('resultsCount').textContent = `Showing ${list.length} ${list.length === 1 ? 'book' : 'books'}`;
+      if (!list.length) {
+        $('bookGrid').innerHTML = `<div class="col-span-full text-center py-12 bg-[var(--card)] border border-dashed border-[var(--border)] rounded-xl">
+          <div class="font-literary text-xl font-bold mb-1">No realms matched your search</div>
+          <div class="text-sm text-[var(--muted-foreground)] mb-4">Try clearing your search or selecting All Realms.</div>
+          <button type="button" onclick="resetFilters()" class="px-4 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-semibold cursor-pointer">Reset Filters</button>
+        </div>`;
+        return;
+      }
+      $('bookGrid').innerHTML = list.map(book => {
+        const saved = Boolean(state.shelf[book.id]);
+        return `<article class="group flex flex-col bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden transition hover:border-[var(--primary)]">
+          <div data-open-book="${book.id}" role="button" tabindex="0" class="relative aspect-[2/3] overflow-hidden cursor-pointer">
+            ${renderCover(book, true)}
+            <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#140f0b]/75 text-[#f6e7cb] text-xs font-medium border border-[#ffe8c2]/25">${book.genre}</span>
+              <button type="button" data-save-book="${book.id}" aria-label="Save to shelf" class="w-8 h-8 rounded-full flex items-center justify-center text-sm border cursor-pointer transition ${saved ? 'bg-[#d4963f] border-[#d4963f] text-[#17120c]' : 'bg-[#140f0b]/75 border-[#ffe8c2]/30 text-[#f6e7cb]'}">${saved ? '★' : '☆'}</button>
+            </div>
+          </div>
+          <div class="p-4 flex flex-col flex-1 gap-2.5">
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span>${book.year} · ${book.pages} pp</span>
+              <span class="font-bold text-[var(--primary)]">★ ${book.rating.toFixed(1)}</span>
+            </div>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed line-clamp-3 flex-1">${book.synopsis}</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">${book.level}</span>
+              ${book.tropes.slice(0,2).map(t => `<span class="px-2 py-0.5 rounded-full text-xs bg-[var(--background)] text-[var(--muted-foreground)]">${t}</span>`).join('')}
+            </div>
+            <div class="pt-2.5 border-t border-[var(--border)] flex items-center justify-between">
+              <button type="button" data-open-book="${book.id}" class="text-xs font-semibold text-[var(--foreground)] hover:text-[var(--primary)] cursor-pointer">Explore Book →</button>
+              ${book.hasReader ? `<button type="button" data-read-sample="true" class="text-xs font-semibold text-[var(--primary)] hover:underline cursor-pointer">Read Ch. I</button>` : `<span class="text-xs text-[var(--muted-foreground)]">${saved ? state.shelf[book.id].status : ''}</span>`}
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    window.resetFilters = () => {
+      state.genre='All'; state.level='All'; state.sort='featured'; state.search='';
+      $('searchInput').value=''; $('searchInputMobile').value='';
+      $('levelFilter').value='All'; $('sortSelect').value='featured';
+      document.querySelectorAll('.genre-pill').forEach(p => {
+        const active = p.dataset.genre === 'All';
+        p.className = `genre-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border cursor-pointer transition ${active ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      });
+      renderCatalog();
+    };
+
+    function renderRecommendations() {
+      const { mood, level, focus } = state.quiz;
+      const top = BOOKS.map(b => {
+        let s = b.rating * 0.2;
+        if (mood !== 'Any' && b.mood === mood) s += 4;
+        if (level !== 'Any' && b.level === level) s += 4;
+        if (focus !== 'Any' && b.focus === focus) s += 3;
+        return { b, s };
+      }).sort((a,b) => b.s - a.s).slice(0,3);
+
+      $('recommendations').innerHTML = top.map(({ b, s }) => {
+        const pct = Math.min(99, Math.round(70 + s * 2.4));
+        const thumb = b.coverType === 'image'
+          ? `<img src="${b.coverSrc}" alt="${b.title}" class="w-full h-full object-cover"/>`
+          : `<div class="w-full h-full flex items-center justify-center p-2 text-[#e9c47b]" style="background:${b.clothBg};">${SVG_EMBLEMS[b.emblem]}</div>`;
+        return `<div data-open-book="${b.id}" role="button" tabindex="0" class="flex gap-3.5 py-3.5 first:pt-1 last:pb-0 cursor-pointer hover:opacity-85 transition">
+          <div class="w-14 h-20 rounded-md overflow-hidden border border-[var(--border)] shrink-0">${thumb}</div>
+          <div class="min-w-0">
+            <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">${pct}% Match · ${b.level}</div>
+            <div class="font-literary font-bold text-base leading-snug">${b.title}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${b.author} · ${b.genre}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">${b.tropes.join(' · ')}</div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function openOverlay(el) {
+      $('backdrop').classList.remove('hidden');
+      el.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeAll() {
+      $('backdrop').classList.add('hidden');
+      $('bookModal').classList.add('hidden');
+      $('readerModal').classList.add('hidden');
+      $('shelfDrawer').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function openBook(id) {
+      const book = BOOKS.find(b => b.id === id);
+      if (!book) return;
+      state.modalTab = 'overview';
+      renderBookModal(book);
+      closeAll();
+      openOverlay($('bookModal'));
+    }
+
+    function renderBookModal(book) {
+      const entry = state.shelf[book.id];
+      const note = state.notes[book.id] || '';
+      const tabHtml = {
+        overview: `<p class="text-sm text-[var(--muted-foreground)] leading-relaxed mb-4">${book.synopsis}</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">${book.tropes.map(t => `<span class="px-2.5 py-0.5 rounded-full text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">${t}</span>`).join('')}</div>
+          <div class="grid grid-cols-2 gap-2.5 text-sm">
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]"><div class="text-xs text-[var(--muted-foreground)]">Series</div><div class="font-semibold">${book.series}</div></div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]"><div class="text-xs text-[var(--muted-foreground)]">English Level</div><div class="font-semibold">${book.level}</div></div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]"><div class="text-xs text-[var(--muted-foreground)]">Length</div><div class="font-semibold">${book.pages} pages</div></div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]"><div class="text-xs text-[var(--muted-foreground)]">Published</div><div class="font-semibold">${book.year}</div></div>
+          </div>`,
+        world: `<p class="text-sm text-[var(--muted-foreground)] leading-relaxed mb-4">${book.world}</p>
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-sm">
+            <div class="text-xs text-[var(--muted-foreground)] mb-1">Realm Profile</div>
+            <div class="font-medium">Atmosphere: ${book.mood} · Focus: ${book.focus} · Subgenre: ${book.genre}</div>
+          </div>`,
+        guide: `<p class="text-sm text-[var(--muted-foreground)] leading-relaxed mb-4">${book.guide}</p>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-1.5">Personal Notes (Saved Locally)</label>
+          <textarea id="noteInput" rows="3" placeholder="Save favorite quotes, new English vocabulary, or impressions..." class="w-full p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">${note}</textarea>
+          <button type="button" id="saveNoteBtn" class="mt-2 px-4 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Save Note</button>`
+      };
+
+      $('modalContent').innerHTML = `<div class="p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="md:col-span-4 space-y-3">
+          <div class="max-w-[200px] md:max-w-none mx-auto rounded-lg overflow-hidden border border-[var(--border)] aspect-[2/3]">${renderCover(book, false)}</div>
+          <label class="block text-xs uppercase tracking-wider text-[var(--muted-foreground)]">Shelf Status</label>
+          <select id="modalStatus" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-sm cursor-pointer">
+            <option value="">Not on shelf</option>
+            <option value="Want to Read" ${entry?.status==='Want to Read'?'selected':''}>Want to Read</option>
+            <option value="Reading" ${entry?.status==='Reading'?'selected':''}>Currently Reading</option>
+            <option value="Finished" ${entry?.status==='Finished'?'selected':''}>Finished</option>
+          </select>
+          ${book.hasReader ? `<button type="button" id="modalReadBtn" class="w-full py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold cursor-pointer">Read Chapter I</button>` : ''}
+        </div>
+        <div class="md:col-span-8 min-w-0">
+          <div class="text-xs font-bold uppercase tracking-widest text-[var(--primary)] mb-1">${book.genre} · ★ ${book.rating.toFixed(1)}</div>
+          <h2 class="font-literary text-2xl sm:text-3xl font-bold">${book.title}</h2>
+          <div class="text-sm text-[var(--muted-foreground)] mt-1">by ${book.author}</div>
+          <div class="flex gap-5 border-b border-[var(--border)] mt-5 mb-4">
+            ${[['overview','Overview'],['world','World & Magic'],['guide','Reading Guide']].map(([k,l]) =>
+              `<button type="button" data-tab="${k}" class="pb-2 text-sm font-semibold border-b-2 cursor-pointer transition ${state.modalTab===k?'border-[var(--primary)] text-[var(--primary)]':'border-transparent text-[var(--muted-foreground)]'}">${l}</button>`
+            ).join('')}
+          </div>
+          <div>${tabHtml[state.modalTab]}</div>
+        </div>
+      </div>`;
+
+      $('modalStatus').onchange = (e) => {
+        if (!e.target.value) { delete state.shelf[book.id]; toast(`Removed "${book.title}"`); }
+        else { state.shelf[book.id] = { status:e.target.value }; toast(`Saved as ${e.target.value}`); }
+        saveShelf(); renderCatalog();
+      };
+      if ($('modalReadBtn')) $('modalReadBtn').onclick = () => { closeAll(); openOverlay($('readerModal')); };
+      if ($('saveNoteBtn')) $('saveNoteBtn').onclick = () => {
+        state.notes[book.id] = $('noteInput').value;
+        localStorage.setItem('mythveil_art_notes', JSON.stringify(state.notes));
+        toast('Note saved locally');
+      };
+      $('modalContent').querySelectorAll('[data-tab]').forEach(btn => {
+        btn.onclick = () => { state.modalTab = btn.dataset.tab; renderBookModal(book); };
+      });
+    }
+
+    function renderShelf() {
+      const items = Object.keys(state.shelf).map(id => ({ b: BOOKS.find(x => x.id === id), e: state.shelf[id] })).filter(x => x.b);
+      $('statSaved').textContent = items.length;
+      $('statReading').textContent = items.filter(x => x.e.status === 'Reading').length;
+      $('statPages').textContent = items.reduce((sum, x) => sum + x.b.pages, 0).toLocaleString();
+      if (!items.length) {
+        $('shelfBody').innerHTML = `<div class="py-12 text-center text-sm text-[var(--muted-foreground)]">
+          <div class="font-literary text-lg font-bold text-[var(--foreground)] mb-1">Your shelf is empty</div>
+          Tap the star icon on any book to build your English fantasy reading list.
+        </div>`;
+        return;
+      }
+      $('shelfBody').innerHTML = items.map(({ b, e }) => `<div class="py-3.5 flex gap-3 items-start">
+        <div class="w-12 h-18 rounded overflow-hidden border border-[var(--border)] shrink-0 aspect-[2/3] cursor-pointer" data-open-book="${b.id}">
+          ${b.coverType==='image'?`<img src="${b.coverSrc}" class="w-full h-full object-cover"/>`:`<div class="w-full h-full flex items-center justify-center p-1.5 text-[#e9c47b]" style="background:${b.clothBg};">${SVG_EMBLEMS[b.emblem]}</div>`}
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="font-literary font-bold text-sm leading-snug cursor-pointer" data-open-book="${b.id}">${b.title}</div>
+          <div class="text-xs text-[var(--muted-foreground)] mb-2">${b.author} · ${b.pages} pp</div>
+          <div class="flex items-center gap-2">
+            <select data-shelf-status="${b.id}" class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] text-xs cursor-pointer">
+              <option value="Want to Read" ${e.status==='Want to Read'?'selected':''}>Want to Read</option>
+              <option value="Reading" ${e.status==='Reading'?'selected':''}>Reading</option>
+              <option value="Finished" ${e.status==='Finished'?'selected':''}>Finished</option>
+            </select>
+            <button type="button" data-remove="${b.id}" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Remove</button>
+          </div>
+        </div>
+      </div>`).join('');
+
+      $('shelfBody').querySelectorAll('[data-shelf-status]').forEach(sel => sel.onchange = (ev) => {
+        state.shelf[sel.dataset.shelfStatus].status = ev.target.value; saveShelf(); renderCatalog();
+      });
+      $('shelfBody').querySelectorAll('[data-remove]').forEach(btn => btn.onclick = () => {
+        delete state.shelf[btn.dataset.remove]; saveShelf(); renderCatalog();
+      });
+    }
+
+    function applyReader() {
+      const rb = $('readerBody');
+      rb.style.fontSize = state.readerSize + 'px';
+      rb.classList.toggle('font-literary', !state.readerSans);
+      $('fontToggleBtn').textContent = state.readerSans ? 'Sans' : 'Serif';
+    }
+
+    // Bind events
+    $('shelfCount').textContent = Object.keys(state.shelf).length;
+    renderCatalog(); renderRecommendations(); renderShelf();
+
+    const syncSearch = (val) => { state.search = val; renderCatalog(); };
+    $('searchInput').oninput = e => syncSearch(e.target.value);
+    $('searchInputMobile').oninput = e => syncSearch(e.target.value);
+    $('levelFilter').onchange = e => { state.level = e.target.value; renderCatalog(); };
+    $('sortSelect').onchange = e => { state.sort = e.target.value; renderCatalog(); };
+
+    $('genrePills').onclick = e => {
+      const p = e.target.closest('.genre-pill'); if (!p) return;
+      state.genre = p.dataset.genre;
+      document.querySelectorAll('.genre-pill').forEach(btn => {
+        const active = btn === p;
+        btn.className = `genre-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border cursor-pointer transition ${active ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      });
+      renderCatalog();
+    };
+
+    document.querySelectorAll('[data-quiz]').forEach(group => group.onclick = e => {
+      const btn = e.target.closest('.quiz-btn'); if (!btn) return;
+      state.quiz[group.dataset.quiz] = btn.dataset.value;
+      group.querySelectorAll('.quiz-btn').forEach(b => {
+        const active = b === btn;
+        b.className = `quiz-btn px-3 py-1.5 rounded-md text-xs border cursor-pointer ${active ? 'font-semibold border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]' : 'font-medium border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]'}`;
+      });
+      renderRecommendations();
+    });
+
+    document.body.onclick = e => {
+      const save = e.target.closest('[data-save-book]');
+      if (save) {
+        e.stopPropagation();
+        const id = save.dataset.saveBook;
+        if (state.shelf[id]) { delete state.shelf[id]; toast('Removed from shelf'); }
+        else { state.shelf[id] = { status:'Want to Read' }; toast('Added to My Shelf'); }
+        saveShelf(); renderCatalog(); return;
+      }
+      if (e.target.closest('[data-read-sample]')) { e.stopPropagation(); openOverlay($('readerModal')); return; }
+      const op = e.target.closest('[data-open-book]');
+      if (op) openBook(op.dataset.openBook);
+    };
+
+    $('heroSpotlight').onclick = () => openBook('silver-citadel');
+    $('heroReadBtn').onclick = () => openOverlay($('readerModal'));
+    $('ctaReadBtn').onclick = () => openOverlay($('readerModal'));
+    $('navReadBtn').onclick = () => openOverlay($('readerModal'));
+    $('openShelfBtn').onclick = () => openOverlay($('shelfDrawer'));
+    $('closeModalBtn').onclick = closeAll;
+    $('closeReaderBtn').onclick = closeAll;
+    $('closeShelfBtn').onclick = closeAll;
+    $('backdrop').onclick = closeAll;
+
+    $('fontSmallerBtn').onclick = () => { state.readerSize = Math.max(14, state.readerSize - 1); applyReader(); };
+    $('fontLargerBtn').onclick = () => { state.readerSize = Math.min(23, state.readerSize + 1); applyReader(); };
+    $('fontToggleBtn').onclick = () => { state.readerSans = !state.readerSans; applyReader(); };
+
+    $('clearShelfBtn').onclick = () => { state.shelf = {}; saveShelf(); renderCatalog(); toast('Shelf cleared'); };
+    $('exportShelfBtn').onclick = () => {
+      const ids = Object.keys(state.shelf);
+      if (!ids.length) return toast('Add books before exporting');
+      const lines = ['# My Mythveil Fantasy Reading List', '', ...ids.map(id => {
+        const b = BOOKS.find(x => x.id === id);
+        return `- **${b.title}** by ${b.author} (${state.shelf[id].status} · ${b.level} · ${b.pages} pp)`;
+      })];
+      const blob = new Blob([lines.join('\n')], { type:'text/markdown;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = 'mythveil-reading-list.md'; a.click(); URL.revokeObjectURL(a.href);
+      toast('Reading list exported!');
+    };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+  </script>
+</body>
+</html>
